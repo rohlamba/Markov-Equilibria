@@ -508,7 +508,12 @@ def run_sweep(output_dir, grid_size=800, configs=None, random_a=20, random_b=20,
         configs = build_parameter_grid()
 
     if subsample_stride > 1:
-        configs = configs[::subsample_stride]
+        # Shuffle deterministically before striding to avoid aliasing with
+        # the innermost loop dimension (pi0 has 3 values, so stride=3 would
+        # sample only one pi0 value).
+        rng_shuffle = np.random.default_rng(seed=42)
+        idx = rng_shuffle.permutation(len(configs))
+        configs = [configs[i] for i in idx[::subsample_stride]]
 
     print(f"Total parameter configurations: {len(configs)}")
     print(f"Random inits: A={random_a}, B={random_b}")
