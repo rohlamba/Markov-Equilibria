@@ -1,0 +1,20 @@
+{
+  "total_configs": 768,
+  "total_searches": 16896,
+  "nontrivial_hits": 119,
+  "class_cost_monotone": 119,
+  "by_search_class": {
+    "A_cost_monotone": {
+      "total": 4608,
+      "nontrivial": 71
+    },
+    "B_general": {
+      "total": 5376,
+      "nontrivial": 48
+    },
+    "C_targeted_reversed": {
+      "total": 6912,
+      "nontrivial": 0
+    }
+  }
+}
